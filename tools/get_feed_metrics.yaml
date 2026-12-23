@@ -1,0 +1,15 @@
+identity:
+  name: get_feed_metrics
+  author: listingrail
+  label:
+    en_US: Get FeedRail Pipeline Metrics
+  description:
+    en_US: Return live FeedRail pipeline totals, freshness timestamp, rows-per-vertical counts and SLA status.
+description:
+  human:
+    en_US: Return live FeedRail pipeline metrics for PropTech, US FMCSA Freight and DACH feeds, including listing and carrier counts, portal and feed counts, SLA figure and last update timestamp.
+  llm: "Return live FeedRail pipeline counts with no API key: proptech_listings, proptech_portals, freight_carriers, freight_new_authorities, dach_feeds_active, sla_uptime, async_proof_eta_hours and updated_at. Takes no input."
+parameters: []
+extra:
+  python:
+    source: tools/get_feed_metrics.py

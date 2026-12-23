@@ -1,0 +1,21 @@
+identity:
+  author: listingrail
+  name: feedrail
+  label:
+    en_US: FeedRail B2B Data Feeds
+  description:
+    en_US: "Live keyless B2B data feed samples from FeedRail: PropTech rental and sale listings, newly authorized US FMCSA motor carriers, DACH price rows, pipeline metrics and current plan prices. All six tools work without an API key or account."
+  icon: icon.svg
+  tags:
+    - business
+    - search
+tools:
+  - tools/get_feed_metrics.yaml
+  - tools/get_proptech_sample.yaml
+  - tools/get_freight_sample.yaml
+  - tools/get_dach_sample.yaml
+  - tools/list_feed_plans.yaml
+  - tools/export_feed_sample_csv.yaml
+extra:
+  python:
+    source: provider/feedrail.py

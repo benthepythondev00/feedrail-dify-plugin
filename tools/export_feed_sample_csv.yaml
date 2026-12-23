@@ -1,0 +1,56 @@
+identity:
+  name: export_feed_sample_csv
+  author: listingrail
+  label:
+    en_US: Export FeedRail Sample Rows as CSV
+  description:
+    en_US: Return live FeedRail sample rows for one vertical as CSV text, with optional filter and row limit.
+description:
+  human:
+    en_US: Return live FeedRail sample rows as CSV text for PropTech, Freight or DACH, with the same optional filter and limit as the JSON sample tools. Useful when a Code node or sheet step expects CSV input.
+  llm: "Return live FeedRail sample rows as CSV text with no API key. Choose vertical proptech, freight or dach. Optional filter accepts portal, country or city for proptech, a two-letter state code or state name for freight, and portal or feed type for dach. Limit is 1 to 50 rows; default 10. The JSON output includes row_count, columns, filter_fallback and the csv string."
+parameters:
+  - name: vertical
+    type: select
+    required: true
+    options:
+      - value: proptech
+        label:
+          en_US: PropTech listings
+      - value: freight
+        label:
+          en_US: US Freight FMCSA carriers
+      - value: dach
+        label:
+          en_US: DACH price feeds
+    label:
+      en_US: Data vertical
+    human_description:
+      en_US: Choose PropTech, Freight or DACH rows to export.
+    llm_description: "Data vertical to export: proptech, freight or dach. Required."
+    form: llm
+  - name: filter
+    type: string
+    required: false
+    default: ""
+    label:
+      en_US: Optional filter
+    human_description:
+      en_US: Portal, country or city for PropTech; state code or state name for Freight; portal or feed type for DACH. Leave blank for the default sample.
+    llm_description: Optional filter. For proptech use a portal key (rightmove, zumper), country code (US, GB) or city; for freight use a state code (TX) or state name (Texas); for dach use a portal (idealo.de) or feed type. Leave blank for the default rows.
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    default: 10
+    min: 1
+    max: 50
+    label:
+      en_US: Row limit
+    human_description:
+      en_US: Number of CSV rows to return, from 1 to 50.
+    llm_description: Number of live rows to export, between 1 and 50. Default 10.
+    form: llm
+extra:
+  python:
+    source: tools/export_feed_sample_csv.py

@@ -1,0 +1,37 @@
+identity:
+  name: get_proptech_sample
+  author: listingrail
+  label:
+    en_US: Get PropTech Feed Sample Rows
+  description:
+    en_US: Return live PropTech rental and sale listing rows from FeedRail with an optional portal, country or city filter.
+description:
+  human:
+    en_US: Return up to 50 live PropTech listing rows from FeedRail with source portal, rent or sale kind, address, city, country, price, currency, beds, area, property type, listing date and URL. Filter by portal slug such as rightmove or zumper, ISO country code such as US or GB, or city such as Austin.
+  llm: "Return live PropTech listing rows from getfeedrail.com with no API key. Each row has source portal, kind (rent or sale), address, city, region, postal_code, country, price, currency, price_period, beds, baths, area, area_unit, property_type, listed_at and url. Optional filter matches portal (zumper, rightmove, zoopla, apartments-com, idealista, bayut), ISO country code (US, GB, DE, ES, AE) or city. Limit is 1 to 50 rows; default 10."
+parameters:
+  - name: filter
+    type: string
+    required: false
+    default: ""
+    label:
+      en_US: Portal, country or city filter
+    human_description:
+      en_US: Optional portal key (rightmove, zumper, idealista), two-letter country code (US, GB, DE) or city name (Austin, Ilford). Leave blank for the default live rows.
+    llm_description: Optional portal slug (zumper, rightmove, zoopla, apartments-com, idealista, bayut), ISO country code (US, GB, DE, ES, AE) or city name. Case-insensitive substring match. Leave blank for the top live sample rows.
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    default: 10
+    min: 1
+    max: 50
+    label:
+      en_US: Row limit
+    human_description:
+      en_US: Number of PropTech rows to return, from 1 to 50.
+    llm_description: Number of live PropTech rows to return, between 1 and 50. Default 10.
+    form: llm
+extra:
+  python:
+    source: tools/get_proptech_sample.py

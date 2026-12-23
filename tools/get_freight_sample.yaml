@@ -1,0 +1,37 @@
+identity:
+  name: get_freight_sample
+  author: listingrail
+  label:
+    en_US: Get Freight FMCSA Carrier Sample Rows
+  description:
+    en_US: Return live newly authorized US FMCSA motor carrier rows from FeedRail, filtered by state code or state name.
+description:
+  human:
+    en_US: Return up to 50 live newly authorized US FMCSA motor carrier rows from FeedRail, including USDOT number, legal and DBA name, city, state, ZIP, business phone and email, company officer, power units, drivers, fleet tier, operation class, cargo JSON and authority date. Filter by two-letter state code or full state name.
+  llm: "Return live newly authorized US FMCSA motor carrier rows from getfeedrail.com with no API key. Each row has dot_number, legal_name, dba_name, phy_city, phy_state, phy_zip, phone, email_address, company_officer, power_units, total_drivers, fleet_tier, operation_class, cargo_json, add_date and is_new_authority. Optional state accepts a two-letter code (TX, CA) or state name (Texas, California). Limit is 1 to 50 rows; default 10."
+parameters:
+  - name: state
+    type: string
+    required: false
+    default: ""
+    label:
+      en_US: US state code or name
+    human_description:
+      en_US: Optional two-letter state code such as TX or full state name such as Texas. Leave blank for the nationwide live sample.
+    llm_description: Optional US state code (TX, CA, FL) or state name (Texas, California, Florida). Leave blank for the nationwide sample.
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    default: 10
+    min: 1
+    max: 50
+    label:
+      en_US: Row limit
+    human_description:
+      en_US: Number of carrier rows to return, from 1 to 50.
+    llm_description: Number of live carrier rows to return, between 1 and 50. Default 10.
+    form: llm
+extra:
+  python:
+    source: tools/get_freight_sample.py

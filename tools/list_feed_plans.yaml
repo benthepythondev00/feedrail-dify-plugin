@@ -1,0 +1,38 @@
+identity:
+  name: list_feed_plans
+  author: listingrail
+  label:
+    en_US: List FeedRail Plans and Prices
+  description:
+    en_US: Return current FeedRail managed-feed plans, monthly and annual prices, and deliverables for one vertical or all three.
+description:
+  human:
+    en_US: Return the current FeedRail plan table for PropTech, Freight and DACH or one selected vertical. Each plan includes its id, name, price display, billing interval and deliverable summary.
+  llm: "Return current FeedRail plans from getfeedrail.com/api/plans: plan id, vertical, name, unit amount, currency, interval, display price and deliverable summary. Filter by vertical (proptech, freight, dach) or use all for every plan. Annual prepay costs 10x the monthly price (2 months free)."
+parameters:
+  - name: vertical
+    type: select
+    required: false
+    default: all
+    options:
+      - value: all
+        label:
+          en_US: All verticals
+      - value: proptech
+        label:
+          en_US: PropTech
+      - value: freight
+        label:
+          en_US: Freight
+      - value: dach
+        label:
+          en_US: DACH
+    label:
+      en_US: Vertical
+    human_description:
+      en_US: Select one vertical or all three to list plans for.
+    llm_description: "Vertical to list plans for: all, proptech, freight or dach. Default is all."
+    form: llm
+extra:
+  python:
+    source: tools/list_feed_plans.py

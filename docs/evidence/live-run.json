@@ -1,0 +1,412 @@
+{
+  "captured_at_utc": "2026-12-23T14:29:32Z",
+  "dify_plugin_version": "0.11.1",
+  "endpoint": "https://getfeedrail.com",
+  "probe_header": "X-IE-Probe: 1",
+  "tools": {
+    "get_feed_metrics": {
+      "arguments": {},
+      "json": {
+        "proptech_listings": 113559,
+        "proptech_portals": 15,
+        "freight_carriers": 8547,
+        "freight_new_authorities": 8547,
+        "dach_feeds_active": 14,
+        "sla_uptime": "99.5%",
+        "async_proof_eta_hours": 24,
+        "updated_at": "2026-12-23T14:29:33Z"
+      },
+      "text_excerpt": "FeedRail live pipelines: 113559 PropTech listings across 15 portals; 8547 US FMCSA carriers (8547 new authorities); 14 active DACH feeds; 99.5% broken-parser SLA; updated 2026-12-23T14:29:33Z."
+    },
+    "get_proptech_sample": {
+      "arguments": {
+        "filter": "zumper",
+        "limit": 3
+      },
+      "json": {
+        "vertical": "proptech",
+        "filter": "zumper",
+        "limit": 3,
+        "filter_fallback": false,
+        "row_count": 1,
+        "total_listings": 113559,
+        "sources": [
+          {
+            "source": "rightmove",
+            "n": 36488
+          },
+          {
+            "source": "zoopla",
+            "n": 28771
+          },
+          {
+            "source": "apartments-com",
+            "n": 17079
+          },
+          {
+            "source": "zumper",
+            "n": 10681
+          },
+          {
+            "source": "idealista",
+            "n": 6853
+          },
+          {
+            "source": "immobiliare",
+            "n": 2688
+          },
+          {
+            "source": "redfin",
+            "n": 1734
+          },
+          {
+            "source": "redfin-rentals",
+            "n": 1648
+          },
+          {
+            "source": "imovirtual",
+            "n": 1417
+          },
+          {
+            "source": "realtor",
+            "n": 788
+          },
+          {
+            "source": "kleinanzeigen",
+            "n": 725
+          },
+          {
+            "source": "immobilienscout24",
+            "n": 621
+          },
+          {
+            "source": "bayut",
+            "n": 615
+          },
+          {
+            "source": "zillow-rentals",
+            "n": 597
+          },
+          {
+            "source": "padmapper",
+            "n": 505
+          }
+        ],
+        "rows": [
+          {
+            "source": "zumper",
+            "kind": "rent",
+            "address": "1071 Clayton Ln, Austin, TX 78723",
+            "city": "Austin",
+            "region": "TX",
+            "postal_code": "78723",
+            "country": "US",
+            "price": 1197.0,
+            "currency": "USD",
+            "price_period": "month",
+            "beds": 2.0,
+            "baths": 2.0,
+            "area": null,
+            "area_unit": null,
+            "property_type": "Apartment",
+            "listed_at": null,
+            "url": "https://www.zumper.com/apartment-buildings/p11626/mueller-flats-apartments-windsor-park-austin-tx"
+          }
+        ]
+      },
+      "text_excerpt": "FeedRail PropTech sample: 1 row(s) for filter 'zumper'. Live total: 113559 listings across 15 portals.\n- zumper rent: Austin, US | 1197.0 USD month | 2.0 beds | https://www.zumper.com/apartment-buildings/p11626/mueller-flats-apartments-windsor-park-austin-tx"
+    },
+    "get_proptech_sample_fallback": {
+      "arguments": {
+        "filter": "notaportaltoken",
+        "limit": 3
+      },
+      "json": {
+        "vertical": "proptech",
+        "filter": "notaportaltoken",
+        "limit": 3,
+        "filter_fallback": true,
+        "row_count": 0,
+        "total_listings": 113559,
+        "sources": [
+          {
+            "source": "rightmove",
+            "n": 36488
+          },
+          {
+            "source": "zoopla",
+            "n": 28771
+          },
+          {
+            "source": "apartments-com",
+            "n": 17079
+          },
+          {
+            "source": "zumper",
+            "n": 10681
+          },
+          {
+            "source": "idealista",
+            "n": 6853
+          },
+          {
+            "source": "immobiliare",
+            "n": 2688
+          },
+          {
+            "source": "redfin",
+            "n": 1734
+          },
+          {
+            "source": "redfin-rentals",
+            "n": 1648
+          },
+          {
+            "source": "imovirtual",
+            "n": 1417
+          },
+          {
+            "source": "realtor",
+            "n": 788
+          },
+          {
+            "source": "kleinanzeigen",
+            "n": 725
+          },
+          {
+            "source": "immobilienscout24",
+            "n": 621
+          },
+          {
+            "source": "bayut",
+            "n": 615
+          },
+          {
+            "source": "zillow-rentals",
+            "n": 597
+          },
+          {
+            "source": "padmapper",
+            "n": 505
+          }
+        ],
+        "rows": []
+      },
+      "text_excerpt": "FeedRail PropTech sample: 0 row(s) for filter 'notaportaltoken'. Live total: 113559 listings across 15 portals.\nServer filter fallback detected: rows outside the requested filter were dropped. Portal keys are in the JSON sources list."
+    },
+    "get_freight_sample": {
+      "arguments": {
+        "state": "Texas",
+        "limit": 2
+      },
+      "json": {
+        "vertical": "freight",
+        "state": "TX",
+        "state_input": "Texas",
+        "limit": 2,
+        "filter_fallback": false,
+        "row_count": 2,
+        "total_carriers": 8547,
+        "new_authorities": 8547,
+        "rows": [
+          {
+            "dot_number": "9701953",
+            "legal_name": "AARON HERNANDEZ",
+            "dba_name": "",
+            "phy_city": "FORNEY",
+            "phy_state": "TX",
+            "phy_zip": "75126-4272",
+            "phone": "(917) 603-0886",
+            "email_address": "aaronseanhernandez@icloud.com",
+            "company_officer": "AARON HERNANDEZ",
+            "power_units": 1,
+            "total_drivers": 1,
+            "fleet_tier": "owner_operator",
+            "operation_class": "AUTHORIZED FOR HIRE",
+            "cargo_json": "[\"General Freight\", \"Household Goods\"]",
+            "add_date": "2026-12-20",
+            "is_new_authority": 1
+          },
+          {
+            "dot_number": "5892566",
+            "legal_name": "KUKO TRUCKING LLC",
+            "dba_name": "",
+            "phy_city": "ARLINGTON",
+            "phy_state": "TX",
+            "phy_zip": "76015-3538",
+            "phone": "(469) 245-2698",
+            "email_address": "kukotruckingllc@gmail.com",
+            "company_officer": "OSCAR NEGRIN PARES",
+            "power_units": 1,
+            "total_drivers": 1,
+            "fleet_tier": "owner_operator",
+            "operation_class": "AUTHORIZED FOR HIRE",
+            "cargo_json": "[\"General Freight\", \"Metal / Coils\", \"Machinery / Large Objects\", \"Other Cargo\"]",
+            "add_date": "2026-12-20",
+            "is_new_authority": 1
+          }
+        ]
+      },
+      "text_excerpt": "FeedRail Freight sample: 2 row(s) for state TX. Live total: 8547 carriers (8547 new authorities).\n- USDOT 9701953 | AARON HERNANDEZ | FORNEY, TX | power units 1, drivers 1, owner_operator | added 2026-12-20\n- USDOT 5892566 | KUKO TRUCKING LLC | ARLINGTON, TX | power units 1, drivers 1, owner_operator | added 2026-12-20"
+    },
+    "get_freight_sample_invalid_state": {
+      "arguments": {
+        "state": "Narnia",
+        "limit": 2
+      },
+      "text_excerpt": "Error: state must be a two-letter US state code such as TX or a state name such as Texas."
+    },
+    "get_dach_sample": {
+      "arguments": {
+        "filter": "idealo",
+        "limit": 2
+      },
+      "json": {
+        "vertical": "dach",
+        "filter": "idealo",
+        "limit": 2,
+        "filter_fallback": false,
+        "row_count": 2,
+        "feeds_active": 14,
+        "coverage": "DE / AT / CH (Live Scraped)",
+        "updated_at": "2026-12-23T05:35:02Z",
+        "rows": [
+          {
+            "feed_type": "ecommerce_price_monitor",
+            "portal": "idealo.de",
+            "sku_or_ean": "4242005285082",
+            "category": "Haushalt & Kueche",
+            "title": "Bosch PUE611BB5E",
+            "best_price_eur": 265.0,
+            "prev_price_eur": 359.0,
+            "delta_pct": -26.2,
+            "merchants_count": 7,
+            "in_stock": true,
+            "url": "https://www.idealo.de/preisvergleich/OffersOfProduct/201961047_-pue611bb5e-bosch.html",
+            "captured_at": "2026-12-23T05:35:02Z"
+          },
+          {
+            "feed_type": "ecommerce_price_monitor",
+            "portal": "idealo.de",
+            "sku_or_ean": "4242005289721",
+            "category": "Haushalt & Kueche",
+            "title": "Bosch PIF64RBB5E",
+            "best_price_eur": 415.0,
+            "prev_price_eur": 521.88,
+            "delta_pct": -20.5,
+            "merchants_count": 29,
+            "in_stock": true,
+            "url": "https://www.idealo.de/preisvergleich/OffersOfProduct/202114536_-pif64rbb5e-bosch.html",
+            "captured_at": "2026-12-23T05:35:02Z"
+          }
+        ]
+      },
+      "text_excerpt": "FeedRail DACH sample: 2 row(s) for filter 'idealo'. 14 active feeds in DE / AT / CH (Live Scraped); updated 2026-12-23T05:35:02Z.\n- idealo.de | Bosch PUE611BB5E | EUR 265.0 (prev 359.0, -26.2%) | 7 merchants | in stock: True | 4242005285082\n- idealo.de | Bosch PIF64RBB5E | EUR 415.0 (prev 521.88, -20.5%) | 29 merchants | in stock: True | 4242005289721"
+    },
+    "list_feed_plans": {
+      "arguments": {
+        "vertical": "proptech"
+      },
+      "json": {
+        "plans": [
+          {
+            "id": "proptech_feed_monthly",
+            "vertical": "proptech",
+            "name": "FeedRail PropTech \u2014 Managed Feed (Monthly)",
+            "unit_amount": 99000,
+            "currency": "usd",
+            "interval": "month",
+            "display": "$990/mo",
+            "deliverable": "Daily/hourly cleaned feed from up to 3 portals (Zumper, Apartments.com, Rightmove, Craigslist, Idealista, Bayut) via API, Webhook, S3 or CSV + 99.5% broken-parser SLA."
+          },
+          {
+            "id": "proptech_feed_annual",
+            "vertical": "proptech",
+            "name": "FeedRail PropTech \u2014 Managed Feed (Annual \u00b7 2 Months Free)",
+            "unit_amount": 990000,
+            "currency": "usd",
+            "interval": "year",
+            "display": "$9,900/yr",
+            "deliverable": "Annual prepaid Managed Feed (2 months free) \u2014 up to 3 portals, daily/hourly sync, 99.5% SLA, automatic Stripe invoice."
+          },
+          {
+            "id": "proptech_pipeline_monthly",
+            "vertical": "proptech",
+            "name": "FeedRail PropTech \u2014 Dedicated Pipeline (Monthly)",
+            "unit_amount": 295000,
+            "currency": "usd",
+            "interval": "month",
+            "display": "$2,950/mo",
+            "deliverable": "Up to 8 global portals + custom schema + price-drop/rent-change diff webhooks + AI enrichment + 24h parser repair SLA + 7-day proof guarantee."
+          },
+          {
+            "id": "proptech_pipeline_annual",
+            "vertical": "proptech",
+            "name": "FeedRail PropTech \u2014 Dedicated Pipeline (Annual \u00b7 2 Months Free)",
+            "unit_amount": 2950000,
+            "currency": "usd",
+            "interval": "year",
+            "display": "$29,500/yr",
+            "deliverable": "Annual prepaid Dedicated PropTech Pipeline (2 months free) \u2014 up to 8 portals, diff webhooks, 24h SLA."
+          },
+          {
+            "id": "proptech_cluster_monthly",
+            "vertical": "proptech",
+            "name": "FeedRail PropTech \u2014 Enterprise Cluster (Monthly)",
+            "unit_amount": 550000,
+            "currency": "usd",
+            "interval": "month",
+            "display": "$5,500/mo",
+            "deliverable": "Unlimited portals, dedicated proxy pool, direct Snowflake/Postgres/CRM sync, custom extraction rules, async Slack/ticket SLA."
+          },
+          {
+            "id": "proptech_cluster_annual",
+            "vertical": "proptech",
+            "name": "FeedRail PropTech \u2014 Enterprise Cluster (Annual \u00b7 2 Months Free)",
+            "unit_amount": 5500000,
+            "currency": "usd",
+            "interval": "year",
+            "display": "$55,000/yr",
+            "deliverable": "Annual prepaid Enterprise PropTech Cluster (2 months free)."
+          }
+        ]
+      },
+      "text_excerpt": "FeedRail plans: 6 plan(s).\n- FeedRail PropTech \u2014 Managed Feed (Monthly): $990/mo (month) - Daily/hourly cleaned feed from up to 3 portals (Zumper, Apartments.com, Rightmove, Craigslist, Idealista, Bayut) via API, Webhook, S3 or CSV + 99.5% broken-parser SLA.\n- FeedRail PropTech \u2014 Managed Feed (Annual \u00b7 2 Months Free): $9,900/yr (year) - Annual prepaid Managed Feed (2 months free) \u2014 up to 3 portals, daily/hourly sync, 99.5% SLA, automatic Stripe invoice.\n- FeedRail PropTech \u2014 Dedicated Pipeline (Monthly): $2,950/mo (month) - Up to 8 global portals + custom schema + price-drop/rent-change diff webhooks + AI enrichment + 24h parser repair SLA + 7-day proof guarantee.\n- FeedRail PropTech \u2014 Dedicated Pipeline (Annual \u00b7 2 Months Free): $29,500/yr (year) - Annual prepaid Dedicated PropTech Pipeline (2 months free) \u2014 up to 8 portals, diff webhooks, 24h SLA.\n- FeedRail PropTech \u2014 Enterprise Cluster (Monthly): $5,500/mo (month) - Unlimited portals, dedicated proxy pool, direct Snowflake/Postgres/CRM sync, custom extraction rules, async Slack/ticket SLA.\n- FeedRail PropTech \u2014 Enterprise Cluster (Annual \u00b7 2 Months Free): $55,000/yr (year) - Annual prepaid Enterprise PropTech Cluster (2 months "
+    },
+    "export_feed_sample_csv": {
+      "arguments": {
+        "vertical": "freight",
+        "filter": "TX",
+        "limit": 2
+      },
+      "json": {
+        "vertical": "freight",
+        "filter": "TX",
+        "limit": 2,
+        "format": "csv",
+        "filter_fallback": false,
+        "row_count": 2,
+        "columns": [
+          "dot_number",
+          "legal_name",
+          "dba_name",
+          "phy_city",
+          "phy_state",
+          "phy_zip",
+          "phone",
+          "email_address",
+          "company_officer",
+          "power_units",
+          "total_drivers",
+          "fleet_tier",
+          "operation_class",
+          "cargo_json",
+          "add_date",
+          "is_new_authority"
+        ],
+        "csv": "dot_number,legal_name,dba_name,phy_city,phy_state,phy_zip,phone,email_address,company_officer,power_units,total_drivers,fleet_tier,operation_class,cargo_json,add_date,is_new_authority\r\n9701953,AARON HERNANDEZ,,FORNEY,TX,75126-4272,(917) 603-0886,aaronseanhernandez@icloud.com,AARON HERNANDEZ,1,1,owner_operator,AUTHORIZED FOR HIRE,\"[\"\"General Freight\"\", \"\"Household Goods\"\"]\",2026-12-20,1\r\n5892566,KUKO TRUCKING LLC,,ARLINGTON,TX,76015-3538,(469) 245-2698,kukotruckingllc@gmail.com,OSCAR NEGRIN PARES,1,1,owner_operator,AUTHORIZED FOR HIRE,\"[\"\"General Freight\"\", \"\"Metal / Coils\"\", \"\"Machinery / Large Objects\"\", \"\"Other Cargo\"\"]\",2026-12-20,1\r\n"
+      },
+      "text_excerpt": "dot_number,legal_name,dba_name,phy_city,phy_state,phy_zip,phone,email_address,company_officer,power_units,total_drivers,fleet_tier,operation_class,cargo_json,add_date,is_new_authority\r\n9701953,AARON HERNANDEZ,,FORNEY,TX,75126-4272,(917) 603-0886,aaronseanhernandez@icloud.com,AARON HERNANDEZ,1,1,owner_operator,AUTHORIZED FOR HIRE,\"[\"\"General Freight\"\", \"\"Household Goods\"\"]\",2026-12-20,1\r\n5892566,KUKO TRUCKING LLC,,ARLINGTON,TX,76015-3538,(469) 245-2698,kukotruckingllc@gmail.com,OSCAR NEGRIN PARES,1,1,owner_operator,AUTHORIZED FOR HIRE,\"[\"\"General Freight\"\", \"\"Metal / Coils\"\", \"\"Machinery / Large Objects\"\", \"\"Other Cargo\"\"]\",2026-12-20,1\r\n"
+    }
+  }
+}

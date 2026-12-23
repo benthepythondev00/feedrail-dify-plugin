@@ -1,0 +1,37 @@
+identity:
+  name: get_dach_sample
+  author: listingrail
+  label:
+    en_US: Get DACH Price Feed Sample Rows
+  description:
+    en_US: Return live German, Austrian and Swiss price feed rows from FeedRail with current price, previous price and delta percent.
+description:
+  human:
+    en_US: Return up to 50 live DACH price feed rows from FeedRail, including feed type, portal, SKU or EAN, category, title, best and previous EUR price, delta percent, merchant count, stock status, URL and capture timestamp. Filter by portal such as idealo.de or feed type such as ecommerce_price_monitor.
+  llm: "Return live DACH price rows from getfeedrail.com with no API key. Each row has feed_type, portal, sku_or_ean, category, title, best_price_eur, prev_price_eur, delta_pct, merchants_count, in_stock, url and captured_at. Optional filter matches portal (idealo.de, geizhals.de, mobile.de) or feed type (ecommerce_price_monitor). Limit is 1 to 50 rows; default 10."
+parameters:
+  - name: filter
+    type: string
+    required: false
+    default: ""
+    label:
+      en_US: Portal or feed type filter
+    human_description:
+      en_US: Optional portal name (idealo.de, geizhals.de, mobile.de) or feed type (ecommerce_price_monitor). Leave blank for the default live rows.
+    llm_description: Optional portal name or feed type such as idealo.de or ecommerce_price_monitor. Case-insensitive substring match. Leave blank for the top live sample rows.
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    default: 10
+    min: 1
+    max: 50
+    label:
+      en_US: Row limit
+    human_description:
+      en_US: Number of DACH rows to return, from 1 to 50.
+    llm_description: Number of live DACH rows to return, between 1 and 50. Default 10.
+    form: llm
+extra:
+  python:
+    source: tools/get_dach_sample.py
