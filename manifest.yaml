@@ -1,4 +1,4 @@
-version: 0.1.0
+version: 0.1.1
 type: plugin
 author: listingrail
 contact: ben@listingrail.com
@@ -6,7 +6,7 @@ name: feedrail
 label:
   en_US: FeedRail B2B Data Feeds
 description:
-  en_US: "Fetch live FeedRail sample rows for PropTech listings, US FMCSA motor carriers and DACH price feeds in Dify. Filter rows by portal, state or feed type, read pipeline totals and current plan prices. No API key or account needed."
+  en_US: "Fetch keyless FeedRail sample rows for PropTech, US FMCSA Freight and DACH data in Dify. FeedRail also offers $750-$990/mo managed data feeds and $39-$59 one-time MCP & Automation Starter Packs at getfeedrail.com/store/packs. No API key needed."
 icon: icon.svg
 tags:
   - business
@@ -20,7 +20,7 @@ plugins:
   tools:
     - provider/feedrail.yaml
 meta:
-  version: 0.1.0
+  version: 0.1.1
   arch:
     - amd64
     - arm64
@@ -29,7 +29,7 @@ meta:
     version: "3.12"
     entrypoint: main
   minimum_dify_version: "1.11.0"
-created_at: 2026-12-23T00:00:00Z
+created_at: 2026-12-24T00:00:00Z
 privacy: PRIVACY.md
 repo: https://github.com/benthepythondev00/feedrail-dify-plugin
 verified: false

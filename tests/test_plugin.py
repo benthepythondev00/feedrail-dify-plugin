@@ -145,12 +145,17 @@ class PluginMetadataTests(unittest.TestCase):
         provider = yaml.safe_load((PLUGIN_ROOT / "provider" / "feedrail.yaml").read_text(encoding="utf-8"))
         self.assertEqual(manifest["author"], "listingrail")
         self.assertEqual(manifest["name"], "feedrail")
-        self.assertEqual(manifest["version"], "0.1.0")
+        self.assertEqual(manifest["version"], "0.1.1")
         self.assertEqual(manifest["version"], manifest["meta"]["version"])
         self.assertEqual(manifest["privacy"], "PRIVACY.md")
         self.assertTrue((PLUGIN_ROOT / manifest["privacy"]).is_file())
         self.assertEqual(manifest["repo"], "https://github.com/benthepythondev00/feedrail-dify-plugin")
         self.assertEqual(manifest["network"]["domains"], ["getfeedrail.com"])
+        description = manifest["description"]["en_US"]
+        self.assertIn("$750-$990/mo managed data feeds", description)
+        self.assertIn("$39-$59 one-time MCP & Automation Starter Packs", description)
+        self.assertIn("getfeedrail.com/store/packs", description)
+        self.assertLessEqual(len(description), 260)
         self.assertTrue(set(manifest["tags"]).issubset({"business", "search", "database"}))
         self.assertNotIn("credentials_for_provider", provider)
         self.assertEqual(provider["identity"]["author"], manifest["author"])
@@ -187,6 +192,7 @@ class PluginMetadataTests(unittest.TestCase):
             "## Limitations",
             "https://github.com/benthepythondev00/feedrail-dify-plugin",
             "https://getfeedrail.com",
+            "https://getfeedrail.com/store/packs",
         ):
             self.assertIn(needle, readme, needle)
 

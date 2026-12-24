@@ -2,7 +2,7 @@
 
 FeedRail B2B Data Feeds gives Dify agents, Chatflows and Workflows live sample rows from three FeedRail pipelines at `https://getfeedrail.com`: PropTech rental and sale listings, newly authorized US FMCSA motor carriers, and German, Austrian and Swiss price feeds. The plugin exposes six read-only tools. Every sample endpoint is public and keyless, so a workflow can return real rows, pipeline counts and current plan prices without an account or API key.
 
-The plugin is for data buyers and workflow builders who want to preview the exact FeedRail fields inside Dify before buying a managed feed, or who need sample records for lead qualification, carrier research and price comparison workflows.
+The plugin is for data buyers and workflow builders who want to preview the exact FeedRail fields inside Dify before buying a managed feed, or who need sample records for lead qualification, carrier research and price comparison workflows. FeedRail offers both $750-$990/mo managed data feeds and $39-$59 one-time MCP & Automation Starter Packs at https://getfeedrail.com/store/packs.
 
 ## Setup
 
@@ -12,7 +12,7 @@ The plugin is for data buyers and workflow builders who want to preview the exac
 
 ## Credentials
 
-No API key, token or account is required. All six tools call the public endpoints listed below over HTTPS. Paid FeedRail feeds are sold separately on `https://getfeedrail.com` and are not needed to use this plugin.
+No API key, token or account is required. All six tools call the public endpoints listed below over HTTPS. Paid FeedRail managed data feeds and one-time MCP & Automation Starter Packs are sold separately at `https://getfeedrail.com/store/packs` and are not needed to use this plugin.
 
 ## Connection requirements
 
@@ -65,6 +65,8 @@ The plugin and all sample tools are free. Paid FeedRail managed feeds are listed
 
 Annual prepaid plans cost 10x the monthly price (2 months free). Use `list_feed_plans` for the complete live list.
 
+FeedRail also offers one-time MCP & Automation Starter Packs at $39-$59 and a catalog of 24 MCP & Automation packs from $39 to $79 at https://getfeedrail.com/store/packs. Starter pack pricing is separate from this free Dify plugin and its sample tools.
+
 ## Limitations
 
 - Public sample endpoints return at most 50 rows per call and are a subset of the full managed feed. They are for previews, enrichment tests and workflow prototypes, not bulk delivery.
@@ -80,6 +82,7 @@ Annual prepaid plans cost 10x the monthly price (2 months free). Use `list_feed_
 - Freight feed: https://getfeedrail.com/freight
 - DACH feed: https://getfeedrail.com/dach
 - Live plans: https://getfeedrail.com/api/plans
+- MCP & Automation Starter Packs: https://getfeedrail.com/store/packs
 - Privacy policy: https://getfeedrail.com/privacy
 - Terms: https://getfeedrail.com/terms
 - Source repository: https://github.com/benthepythondev00/feedrail-dify-plugin
